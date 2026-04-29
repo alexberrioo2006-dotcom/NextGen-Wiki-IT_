@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad IT | NextGen Wiki-IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        body { background-color: #f8f9fa; color: #333; }
+        .nav-it { background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }
+        .content-card { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 20px; }
+        .section-title { border-left: 5px solid #dc3545; padding-left: 15px; margin-bottom: 20px; font-weight: bold; }
+        code { color: #d63384; background: #f1f1f1; padding: 2px 4px; border-radius: 4px; }
+        .terminal { background: #212529; color: #f8f9fa; padding: 15px; border-radius: 6px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg nav-it mb-4">
+        <div class="container">
+            <a class="navbar-brand text-dark" href="index.html"><strong>NextGen</strong> Wiki-IT</a>
+            <a href="index.html" class="btn btn-sm btn-outline-secondary">Volver al Inicio</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="mb-5">
+            <h1 class="display-6">Protocolos de Seguridad</h1>
+            <p class="lead text-muted">Estándares técnicos para la protección de activos y datos.</p>
+        </header>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="content-card shadow-sm">
+                    <h4 class="section-title">1. Gestión de Contraseñas</h4>
+                    <p>Para garantizar la seguridad de las cuentas de usuario, se aplican estas reglas:</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Longitud:</strong> Mínimo 12 caracteres.</li>
+                        <li class="list-group-item"><strong>Complejidad:</strong> Mezcla de A-z, 0-9 y símbolos (#, $, %).</li>
+                        <li class="list-group-item"><strong>Bloqueo:</strong> Tras 5 intentos fallidos, cuenta bloqueada 30 min.</li>
+                        <li class="list-group-item"><strong>Doble Factor (MFA):</strong> Obligatorio para cuentas <code>root</code> o <code>admin</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="content-card shadow-sm">
+                    <h4 class="section-title">2. Configuración de Firewall</h4>
+                    <p>Puertos esenciales que deben estar abiertos/cerrados en el router o servidor:</p>
+                    <table class="table table-sm mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Puerto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Web (HTTPS)</td>
+                                <td>443</td>
+                                <td class="text-success fw-bold">Abierto</td>
+                            </tr>
+                            <tr>
+                                <td>Transferencia (FTP)</td>
+                                <td>21</td>
+                                <td class="text-danger fw-bold">Cerrado</td>
+                            </tr>
+                            <tr>
+                                <td>Control Remoto (RDP)</td>
+                                <td>3389</td>
+                                <td class="text-danger fw-bold">Cerrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="content-card shadow-sm">
+                    <h4 class="section-title">3. Comandos de Respuesta Rápida (Linux)</h4>
+                    <p>En caso de detectar tráfico sospechoso, usar los siguientes comandos en la terminal:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="small fw-bold">Activar el Firewall:</p>
+                            <div class="terminal mb-3">sudo ufw enable</div>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="small fw-bold">Bloquear una IP específica:</p>
+                            <div class="terminal mb-3">sudo ufw deny from 192.168.1.100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 text-muted border-top mt-5">
+        <p>&copy; 2026 NextGen Wiki-IT | Documentación Técnica de Seguridad</p>
+    </footer>
+
+</body>
+</html>

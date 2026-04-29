@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas IT | NextGen Wiki-IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        body { background-color: #f8f9fa; }
+        .code-container { background-color: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 8px; position: relative; }
+        .code-container pre { margin-bottom: 0; }
+        .explanation-card { border-left: 5px solid #0d6efd; background-color: #fff; }
+        .line-number { color: #75715e; font-weight: bold; margin-right: 15px; }
+        .keyword { color: #66d9ef; }
+        .variable { color: #fd971f; }
+        .string { color: #e6db74; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">← Volver al Inicio</a>
+            <span class="navbar-text text-info">Sección de Automatización</span>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="mb-4">Script de Backup Automatizado</h1>
+        <p class="lead">Este script de PowerShell permite realizar copias de seguridad de una carpeta específica a una unidad de destino, organizándolas por fecha.</p>
+
+        <div class="row mt-5">
+            <div class="col-lg-7">
+                <h3>Código PowerShell (.ps1)</h3>
+                <div class="code-container shadow">
+<pre><code><span class="variable">$Origen</span> = <span class="string">"C:\Datos\Importante"</span>
+<span class="variable">$Destino</span> = <span class="string">"D:\Backups"</span>
+<span class="variable">$Fecha</span> = <span class="keyword">Get-Date</span> -Format <span class="string">"yyyy-MM-dd_HHmm"</span>
+<span class="variable">$RutaFinal</span> = <span class="keyword">Join-Path</span> <span class="variable">$Destino</span> -ChildPath <span class="variable">$Fecha</span>
+
+<span class="keyword">New-Item</span> -Path <span class="variable">$RutaFinal</span> -ItemType <span class="string">Directory</span>
+<span class="keyword">Copy-Item</span> -Path <span class="variable">$Origen</span>\* -Destination <span class="variable">$RutaFinal</span> -Recurse
+<span class="keyword">Write-Host</span> <span class="string">"Copia completada con éxito en $RutaFinal"</span> -ForegroundColor <span class="string">Green</span></code></pre>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <h3>Explicación Línea por Línea</h3>
+                <div class="explanation-card p-3 shadow-sm mb-3">
+                    <p><strong>Líneas 1-2:</strong> Definimos las rutas de origen (lo que queremos salvar) y destino (donde guardamos la copia).</p>
+                </div>
+                <div class="explanation-card p-3 shadow-sm mb-3">
+                    <p><strong>Línea 3:</strong> Usamos <code>Get-Date</code> para crear un sello de tiempo único. Así, cada backup tendrá su propia carpeta sin sobrescribir la anterior.</p>
+                </div>
+                <div class="explanation-card p-3 shadow-sm mb-3">
+                    <p><strong>Línea 4:</strong> <code>Join-Path</code> combina la ruta de destino con la fecha para crear la ruta completa de la carpeta del día.</p>
+                </div>
+                <div class="explanation-card p-3 shadow-sm mb-3">
+                    <p><strong>Línea 6:</strong> <code>New-Item</code> crea físicamente la carpeta en el disco.</p>
+                </div>
+                <div class="explanation-card p-3 shadow-sm mb-3">
+                    <p><strong>Línea 7:</strong> <code>Copy-Item</code> realiza el trabajo pesado. El parámetro <code>-Recurse</code> asegura que se copien también todas las subcarpetas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-5">
+            <strong>Pro Tip:</strong> Podéis programar este script para que se ejecute solo cada viernes a las 20:00h usando el <strong>Programador de Tareas</strong> de Windows.
+        </div>
+    </div>
+
+    <footer class="text-center py-4 border-top mt-5">
+        <p>&copy; 2026 NextGen Wiki-IT - Scripting Team</p>
+    </footer>
+
+</body>
+</html>

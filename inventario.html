@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Hardware | NextGen Wiki-IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .stats-card { border: none; border-radius: 10px; transition: transform 0.2s; }
+        .stats-card:hover { transform: translateY(-5px); }
+        .table-container { background: white; border-radius: 15px; padding: 25px; shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .status-badge { width: 100px; display: inline-block; text-align: center; }
+        .search-box { border-radius: 20px; padding-left: 20px; border: 2px solid #dee2e6; }
+        .search-box:focus { border-color: #0d6efd; box-shadow: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo" width="30" class="me-2">
+                NextGen <strong>Wiki-IT</strong>
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Inicio</a>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <h1 class="mb-4 text-dark">Inventario General del Aula</h1>
+
+        <div class="row g-3 mb-5">
+            <div class="col-md-3">
+                <div class="card stats-card bg-primary text-white p-3">
+                    <div class="card-body">
+                        <h6 class="text-uppercase small">Total Equipos</h6>
+                        <h2 id="total-equipos">24</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-success text-white p-3">
+                    <div class="card-body">
+                        <h6 class="text-uppercase small">Operativos</h6>
+                        <h2 id="total-ok">22</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-warning text-dark p-3">
+                    <div class="card-body">
+                        <h6 class="text-uppercase small">En Mantenimiento</h6>
+                        <h2 id="total-warn">2</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-danger text-white p-3">
+                    <div class="card-body">
+                        <h6 class="text-uppercase small">Bajas/Avería</h6>
+                        <h2 id="total-err">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container shadow-sm">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="buscador" class="form-control search-box" placeholder="Filtrar por nombre, IP, CPU o estado...">
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-dark" onclick="window.print()">
+                        <span>🖨️</span> Exportar PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th>Etiqueta</th>
+                            <th>Modelo / CPU</th>
+                            <th>RAM / Almacenamiento</th>
+                            <th>Dirección IP</th>
+                            <th>Última Revisión</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                        <tr>
+                            <td><strong>SRV-01</strong></td>
+                            <td>Dell PowerEdge (Xeon Gold)</td>
+                            <td>64GB / 2TB SSD</td>
+                            <td><code>192.168.20.10</code></td>
+                            <td>12/04/2026</td>
+                            <td><span class="badge bg-success status-badge">Operativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PC-01</strong></td>
+                            <td>HP EliteDesk (i7-12700)</td>
+                            <td>16GB / 512GB</td>
+                            <td><code>192.168.20.51</code></td>
+                            <td>10/04/2026</td>
+                            <td><span class="badge bg-success status-badge">Operativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PC-02</strong></td>
+                            <td>HP EliteDesk (i7-12700)</td>
+                            <td>16GB / 512GB</td>
+                            <td><code>192.168.20.52</code></td>
+                            <td>15/04/2026</td>
+                            <td><span class="badge bg-warning text-dark status-badge">Mantenimiento</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>SW-01</strong></td>
+                            <td>Cisco Catalyst 2960</td>
+                            <td>N/A</td>
+                            <td><code>192.168.20.2</code></td>
+                            <td>01/03/2026</td>
+                            <td><span class="badge bg-success status-badge">Operativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>PRN-01</strong></td>
+                            <td>Brother Laser L5000</td>
+                            <td>512MB</td>
+                            <td><code>192.168.20.20</code></td>
+                            <td>20/04/2026</td>
+                            <td><span class="badge bg-danger status-badge">Fuera de Servicio</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('buscador').addEventListener('keyup', function() {
+            let filtro = this.value.toLowerCase();
+            let filas = document.querySelectorAll('#cuerpoTabla tr');
+            
+            filas.forEach(fila => {
+                let textoFila = fila.innerText.toLowerCase();
+                fila.style.display = textoFila.includes(filtro) ? '' : 'none';
+            });
+        });
+    </script>
+
+    <footer class="text-center py-4 text-muted">
+        <p>&copy; 2026 NextGen Wiki-IT - Gestión de Activos</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual DHCP Windows Server 2022 | NextGen Wiki-IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        body { background-color: #f4f7f6; }
+        .sidebar-doc { background: #fff; border-right: 1px solid #dee2e6; height: 100%; padding: 20px; }
+        .content-area { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
+        .step-badge { background-color: #0d6efd; color: white; border-radius: 50%; padding: 5px 12px; font-weight: bold; margin-right: 10px; }
+        pre { background-color: #212529; color: #e9ecef; padding: 15px; border-radius: 5px; }
+        .table-scope { margin-top: 20px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="Logo" width="30" class="me-2">
+                NextGen <strong>Wiki-IT</strong>
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Volver al Inicio</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-3 d-none d-md-block">
+                <div class="list-group sticky-top" style="top: 20px;">
+                    <a href="#introduccion" class="list-group-item list-group-item-action">Introducción</a>
+                    <a href="#requisitos" class="list-group-item list-group-item-action">Requisitos Previos</a>
+                    <a href="#paso1" class="list-group-item list-group-item-action">Paso 1: Instalación del Rol</a>
+                    <a href="#paso2" class="list-group-item list-group-item-action">Paso 2: Configuración del Ámbito</a>
+                    <a href="#tablas" class="list-group-item list-group-item-action">Tablas de Rangos IP</a>
+                    <a href="#paso3" class="list-group-item list-group-item-action">Paso 3: Autorización</a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="content-area">
+                    <h1 id="introduccion" class="mb-4">Configuración de Servidor DHCP</h1>
+                    <p class="text-muted"><strong>Sistema Operativo:</strong> Windows Server 2022</p>
+                    <p>El protocolo DHCP (Dynamic Host Configuration Protocol) permite centralizar y automatizar la asignación de direcciones IP en la red del departamento.</p>
+
+                    <hr class="my-4">
+
+                    <h3 id="requisitos"><span class="step-badge">!</span>Requisitos Previos</h3>
+                    <ul>
+                        <li>Tener instalado Windows Server 2022 con privilegios de Administrador.</li>
+                        <li>El servidor debe tener una <strong>IP Estática</strong> configurada manualmente.</li>
+                        <li>Conexión física a la red local del aula.</li>
+                    </ul>
+
+                    <h3 id="paso1" class="mt-5"><span class="step-badge">1</span>Instalación del Rol DHCP</h3>
+                    <p>Sigue estos pasos en la interfaz gráfica del servidor:</p>
+                    <ol>
+                        <li>Inicia el <strong>Server Manager</strong> (Administrador del Servidor).</li>
+                        <li>Haz clic en <em>"Add roles and features"</em> (Agregar roles y características).</li>
+                        <li>En la selección de roles, marca <strong>DHCP Server</strong>.</li>
+                        <li>Haz clic en "Install" y espera a que finalice el proceso.</li>
+                    </ol>
+
+                    <h3 id="paso2" class="mt-5"><span class="step-badge">2</span>Configuración del Ámbito (Scope)</h3>
+                    <p>El ámbito define qué IPs entregará el servidor a los clientes:</p>
+                    <ol>
+                        <li>Abre la consola de <strong>DHCP</strong> desde Herramientas Administrativas.</li>
+                        <li>Clic derecho sobre <em>IPv4</em> > <strong>New Scope...</strong></li>
+                        <li>Asigna un nombre (Ej: "Red_Aula_20").</li>
+                        <li>Introduce los valores de la siguiente tabla según tu departamento:</li>
+                    </ol>
+
+                    <div id="tablas" class="table-responsive table-scope">
+                        <h4 class="text-primary h5">Esquema de Direccionamiento de Red</h4>
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Parámetro</th>
+                                    <th>Valor Sugerido</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Start IP Address</strong></td>
+                                    <td>192.168.20.50</td>
+                                    <td>Primera IP disponible para clientes.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>End IP Address</strong></td>
+                                    <td>192.168.20.150</td>
+                                    <td>Última IP del rango dinámico.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Subnet Mask</strong></td>
+                                    <td>255.255.255.0</td>
+                                    <td>Máscara de subred clase C (/24).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Exclusiones</strong></td>
+                                    <td>192.168.20.60 - 192.168.20.70</td>
+                                    <td>IPs reservadas para impresoras/NAS.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lease Duration</strong></td>
+                                    <td>8 días</td>
+                                    <td>Tiempo que el cliente mantiene la IP.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="paso3" class="mt-5"><span class="step-badge">3</span>Autorización y Activación</h3>
+                    <p>Para que el servidor empiece a funcionar en un dominio de Active Directory, debe ser autorizado:</p>
+                    <ol>
+                        <li>Haz clic derecho sobre el nombre del servidor en la consola DHCP.</li>
+                        <li>Selecciona <strong>Authorize</strong>.</li>
+                        <li>Una vez que el icono de IPv4 cambie a color <strong>verde</strong>, el servicio estará activo.</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-4">
+                        <strong>Comprobación rápida:</strong> Desde un PC cliente, abre la terminal y escribe <code>ipconfig /renew</code> para verificar que recibe una IP del servidor.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 bg-dark text-white-50">
+        <p>&copy; 2026 NextGen Wiki-IT | Departamento de Redes</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
